@@ -1,0 +1,76 @@
+ALGORITMA Analisis_Tanaman
+
+DEKLARASI LIBRARY:
+    pandas, seaborn, matplotlib
+
+# --- Definisi Fungsi ---
+
+FUNGSI Load_Data(nama_file):
+    COBA:
+        baca file CSV dari nama_file simpan ke 'df'
+        tampilkan "Berhasil dimuat"
+        hitung jumlah data kosong
+        JIKA data kosong > 0:
+            tampilkan "Peringatan data kosong"
+        KEMBALIKAN df
+    JIKA GAGAL (File Error):
+        tampilkan "File tidak ditemukan"
+        KEMBALIKAN Kosong (None)
+
+FUNGSI Print_Statistik(df, nama_tanaman):
+    saring 'df' dimana label == nama_tanaman simpan ke 'subset'
+    UNTUK SETIAP kolom DALAM ['N', 'P', 'K']:
+        hitung rata_rata (mean) dari kolom
+        hitung median dari kolom
+        hitung modus dari kolom
+        TAMPILKAN nama_tanaman, nama_kolom, mean, median, modus
+
+FUNGSI Plot_Scatter(df, daftar_tanaman_warna):
+    buat kanvas grafik baru
+    atur judul, label_x (Suhu), label_y (Kelembaban)
+    
+    UNTUK SETIAP tanaman, warna DALAM daftar_tanaman_warna:
+        saring 'df' dimana label == tanaman
+        gambar scatter plot (x=temperature, y=humidity, warna=warna)
+    
+    tampilkan legenda
+    TAMPILKAN grafik
+
+FUNGSI Plot_Heatmap(df, nama_tanaman):
+    saring 'df' dimana label == nama_tanaman
+    ambil hanya kolom ['N', 'P', 'K', 'ph']
+    
+    hitung matriks korelasi
+    gambar heatmap dari matriks korelasi
+    atur judul grafik
+    TAMPILKAN grafik
+
+# --- Program Utama ---
+
+MULAI
+    SET file_path = "dataset_tanaman.csv"
+    
+    # Panggil fungsi Load
+    dataset = PANGGIL Load_Data(file_path)
+
+    IF dataset TIDAK KOSONG:
+        
+        # 1. Tampilkan Statistik
+        PANGGIL Print_Statistik(dataset, "coffee")
+        
+        # 2. Tampilkan Scatter Plot
+        SET list_tanaman = {
+            "coffee": "brown", 
+            "rice": "red", 
+            "maize": "gold"
+        }
+        PANGGIL Plot_Scatter(dataset, list_tanaman)
+
+        # 3. Tampilkan Heatmap Korelasi
+        SET target = ["coffee", "rice", "maize"]
+        UNTUK SETIAP tanaman DALAM target:
+            PANGGIL Plot_Heatmap(dataset, tanaman)
+            
+    AKHIR IF
+
+SELESAI
