@@ -47,4 +47,4 @@ Dataset yang digunakan (`dataset_tanaman.csv`) berisi informasi mengenai karakte
 Project ini dibuat sebagai bagian dari latihan/tugas pemrograman Python untuk pengolahan data sederhana.
 
 ---
-**Author:** [Nama Kamu]
+**Author:** [Rizky Ananda S]
